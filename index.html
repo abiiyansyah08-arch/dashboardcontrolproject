@@ -139,6 +139,35 @@ dialog label{display:block;font-weight:600;font-size:12.5px;margin-bottom:12px}d
 .rl{font:700 11px "Plus Jakarta Sans",sans-serif;color:#2B33A8;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 3px #fff;text-align:center}
 .tab.static{cursor:default}.tab.static:hover{background:var(--card)}.lg{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px}
 @media(max-width:860px){.mapw2{grid-template-columns:1fr}#lmap{height:440px}.mapw2 .kec{border-left:0;border-top:1px solid var(--line)}}
+/* tema navy & beige */
+:root{--bg:#F1E9DA;--card:#FCF9F2;--ink:#14213D;--mute:#6F6A60;--line:#E4D8C2;--th:#F7F0E2;--hov:#F2E8D5;--ind:#1F3A68;--F:#B07A0A;--R:#B2452D;--S:#2E7D5A;--O:#8C8473;--Fs:#F5E6B5;--Rs:#F2D6CC;--Ss:#D5E8DC;--store:#14213D;--land:#FCF9F2;--bd:#D8C9AB;--navy:#14213D;--sand:#E9D9B8;--gold:#D4B16A}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0C1428;--card:#15203B;--ink:#F0E7D4;--mute:#A9A28F;--line:#26345A;--th:#1A2745;--hov:#1F2E52;--ind:#D4B16A;--F:#E0B352;--R:#E58468;--S:#6FC49A;--O:#9A937F;--Fs:#3A3217;--Rs:#3F2620;--Ss:#1B3A2E;--store:#F0E7D4;--land:#15203B;--bd:#2E3D68;--navy:#0A1226;--sand:#E9D9B8;--gold:#D4B16A}}
+body{background:var(--bg);color:var(--ink)}
+.top{background:var(--navy);border-radius:18px;padding:24px 28px;margin-bottom:22px;align-items:center;box-shadow:0 8px 24px -12px rgba(20,33,61,.55)}
+.top h1{color:#F3EBDD}.top .src{color:#C9BFA6}
+.nv button{color:#C9BFA6}.nv button:hover{color:#F3EBDD}
+.nv button.on{background:#F3EBDD;color:var(--navy);border-color:transparent}
+.top select,.top input{background:rgba(243,235,221,.08);color:#F3EBDD;border:1px solid rgba(243,235,221,.22)}
+.top input::placeholder{color:#B9AF97}.top select option{color:#14213D;background:#FCF9F2}
+.top select:focus,.top input:focus{outline:2px solid var(--gold)}
+.top .upl{background:var(--gold);color:var(--navy)}
+.top .upl.ghost{background:none;color:#F3EBDD;border:1px solid rgba(243,235,221,.35)}
+.top .msg{color:#C9BFA6}.top .msg.err{color:#F0A08C}
+.tab,.box{background:var(--card);border-color:var(--line)}
+.tab.on{border-color:var(--ind);box-shadow:0 0 0 3px color-mix(in srgb,var(--ind) 16%,transparent)}
+.tab b{color:var(--navy)}[data-k=F] b,.tab[data-k=F] b{color:var(--F)}.tab[data-k=R] b{color:var(--R)}.tab[data-k=S] b{color:var(--S)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .tab b{color:var(--ink)}:root:not([data-theme="light"]) .tab[data-k=F] b{color:var(--F)}:root:not([data-theme="light"]) .tab[data-k=R] b{color:var(--R)}:root:not([data-theme="light"]) .tab[data-k=S] b{color:var(--S)}}
+.box h2{color:var(--navy)}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .box h2{color:var(--ink)}}
+th{background:var(--th);color:var(--mute)}
+.fi{background:var(--th)}
+.upl{background:var(--navy);color:#F3EBDD}.upl.ghost{background:none;color:var(--navy);border:1px solid var(--line)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .upl{background:var(--gold);color:#0C1428}:root:not([data-theme="light"]) .upl.ghost{color:var(--ink)}}
+.more{color:var(--ind)}.pn h4{color:var(--ind)}
+dialog{background:var(--card)}.sm.q{background:var(--gold);border-color:var(--navy)}
+.rl{color:#14213D}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .rl{color:#F0E7D4;text-shadow:0 0 3px #0C1428,0 0 3px #0C1428}}
+.leaflet-container{font-family:inherit}
+@media(max-width:860px){.top{padding:18px}}
 </style></head><body><main>
 <div class="top"><div><h1>Dashboard Control Project</h1><div class="src" id="src"></div><nav class="nv" aria-label="Menu"><button class="on" data-p="d">Dashboard</button><button data-p="m">MAPPING</button></nav></div>
 <div class="fl"><select id="fm" aria-label="Bulan"></select><select id="fs" aria-label="Salper"></select><input id="fq" type="search" placeholder="Cari customer, deal, telp…" aria-label="Cari"><label class="upl" id="ul" hidden>Upload data<input id="uf" type="file" accept=".xlsx,.xls,.csv" multiple hidden></label><button class="upl ghost" id="lb">Login editor</button><button class="upl ghost" id="ur" hidden>Keluar</button></div><div class="msg" id="um" role="status"></div></div>
