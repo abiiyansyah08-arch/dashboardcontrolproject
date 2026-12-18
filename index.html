@@ -320,7 +320,7 @@ $("ls").onchange=async e=>{const el=e.target.closest("[data-n]");if(!el||!isEd)r
 if(k&&!d){d=new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);di.value=d}
 try{let error;if(!k&&!d&&!h){({error}=await sb.from("dash_deal_notes").delete().eq("deal_id",id));if(!error)delete NOTES[id]}else{({error}=await sb.from("dash_deal_notes").upsert({deal_id:id,keterangan:k||null,tanggal:d||null,hasil:h||null,updated_at:new Date().toISOString()}));if(!error)NOTES[id]={k,d,h}}
 if(error)throw Error(error.message);[ks,di,hi].forEach(x=>{if(!x)return;x.classList.add("sv");setTimeout(()=>x.classList.remove("sv"),1200)});msg("Tersimpan: "+id);if(cf.lk||cf.lx||cf.lh)render()}catch(err){msg("Gagal menyimpan: "+err.message,1)}};
-function loadPros(c){if(c&&c.data&&c.data.r){PRAW=c.data.r;PS=Date.parse(c.created_at);pcompute(PRAW)}pinfo();if(PG==="m")drawP()}
+function loadPros(c){if(c&&c.data&&c.data.r){PRAW=c.data.r;PS=Date.parse(c.created_at);pcompute(PRAW)}else{try{const l=JSON.parse(localStorage.getItem(PLK)||"null");if(l&&l.d&&l.d.length){PRAW=l.d;PS=l.t;pcompute(PRAW)}}catch(_){}}pinfo();if(PG==="m")drawP()}
 async function loadLatest(){msg("Memuat data…");let a,b,c;try{[a,b,c]=await Promise.all([fetchKind("deals"),fetchKind("delivery"),fetchKind("prospect")])}catch(e){msg("Gagal memuat data: "+e.message,1);return}
 await loadNotes();DLset(b?b.data:null);
 if(!a){initUI();render();loadPros(c);msg(isEd?"Belum ada data deals. Klik Upload data untuk mengunggah file.":"Belum ada data. Editor perlu mengunggah data terlebih dahulu.");return}
@@ -378,8 +378,8 @@ function pcls(tg){const T=tg.tags||{},x=T.highway||T.railway;
  const am={school:"Sekolah",college:"Kampus",university:"Kampus",hospital:"Rumah Sakit",clinic:"Klinik",townhall:"Kantor Pemerintah",police:"Kantor Polisi",fire_station:"Pemadam Kebakaran",courthouse:"Pengadilan"};
  if(T.name&&am[T.amenity])return["I",am[T.amenity]];if(T.name&&T.office==="government")return["I","Kantor Pemerintah"];
  if(T.name){if(T.building==="apartments")return["R","Apartemen"];if(T.building==="hotel"||T.tourism==="hotel")return["R","Hotel"];if(T.building==="industrial"||T.building==="warehouse")return["R","Pabrik / Gudang"];if(T.landuse==="industrial")return["R","Kawasan Industri"]}return null}
-function pbuild(els){const seen=new Set(),o=[];els.forEach(e=>{const k=e.type+e.id;if(seen.has(k))return;seen.add(k);const la=e.lat??(e.center&&e.center.lat),lo=e.lon??(e.center&&e.center.lon);if(la==null||lo==null)return;const c=pcls(e);if(!c)return;const T=e.tags||{};
- const ad=[T["addr:street"],T["addr:housenumber"],T["addr:suburb"]||T["addr:city"]].filter(Boolean).join(" ");o.push([+la.toFixed(6),+lo.toFixed(6),c[0],c[1],T.name||T.description||"(tanpa nama)",ad])});return o}
+function pbuild(els,g){const seen=new Set(),o=[];els.forEach(e=>{const k=e.type+e.id;if(seen.has(k))return;seen.add(k);const la=e.lat??(e.center&&e.center.lat),lo=e.lon??(e.center&&e.center.lon);if(la==null||lo==null)return;const c=pcls(e);if(!c)return;const T=e.tags||{};
+ const ad=[T["addr:street"],T["addr:housenumber"],T["addr:suburb"]||T["addr:city"]].filter(Boolean).join(" ");o.push([+la.toFixed(6),+lo.toFixed(6),c[0],c[1],T.name||T.description||"(tanpa nama)",ad,g])});return o}
 function pcompute(raw){const DP=GP.filter(Boolean);PR=raw.map(([la,lo,c,j,n,a])=>{const d=hav([la,lo],ST);let nb=0;for(const q of DP){if(Math.abs(q[0]-la)>.0046||Math.abs(q[1]-lo)>.0046)continue;if(hav(q,[la,lo])<=.5)nb++}
  return{la,lo,c,j,n,a,d,nb,sc:PW[c]*10-d*.35+(nb?0:6)}}).filter(x=>x.d<=30)}
 const PSV=["https://overpass-api.de/api/interpreter","https://overpass.private.coffee/api/interpreter","https://overpass.kumi.systems/api/interpreter"];
@@ -391,13 +391,20 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 async function pone(filters){const q="[out:json][timeout:60];("+filters.map(f=>`nwr(around:30000,${ST[0]},${ST[1]})${f};`).join("")+");out center tags qt;";let err;
  for(const u of PSV){const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),75000);try{const r=await fetch(u,{method:"POST",body:"data="+encodeURIComponent(q),headers:{"Content-Type":"application/x-www-form-urlencoded"},signal:ac.signal});const tx=await r.text();
   if(tx.trim().startsWith("<")){const m=/<remark>([^<]*)/.exec(tx);throw Error(m?m[1].trim():"server sibuk (HTTP "+r.status+")")}if(!r.ok)throw Error("HTTP "+r.status);return JSON.parse(tx).elements||[]}catch(e){err=e.name==="AbortError"?Error("waktu habis"):e}finally{clearTimeout(tm)}}throw err}
-async function pfetch(prog){const els=[],failed=[];for(let i=0;i<PG_.length;i++){prog&&prog(i+1,PG_.length,PG_[i][0]);try{els.push(...await pone(PG_[i][1]))}catch(e){failed.push(PG_[i][0]+": "+e.message)}if(i<PG_.length-1)await sleep(1500)}
- if(failed.length===PG_.length)throw Error(failed[0]);return{els,failed}}
+async function pfetch(prog){const res=[],failed=[];for(let i=0;i<PG_.length;i++){prog&&prog(i+1,PG_.length,PG_[i][0]);try{res.push(await pone(PG_[i][1]))}catch(e){res.push(null);failed.push(PG_[i][0]+": "+e.message)}if(i<PG_.length-1)await sleep(1500)}
+ if(failed.length===PG_.length)throw Error(failed[0]);return{res,failed}}
+const PLK="dash-prospek-v2";
 let PRAW=[];
 function pinfo(){$("pst").textContent=PR.length?PR.length.toLocaleString("id-ID")+" lokasi · diperbarui "+fmt(new Date(PS).toISOString()):(isEd?"Belum ada data prospek. Klik Perbarui dari OpenStreetMap untuk mengambilnya.":"Belum ada data prospek. Editor perlu memuatnya terlebih dahulu.")}
 async function ploadData(){const st_=$("pst");if(!isEd)return;$("pload").disabled=true;st_.textContent="Mengambil data dari OpenStreetMap… (bisa sampai 1 menit)";
- try{const {els,failed}=await pfetch((i,n,g)=>st_.textContent=`Mengambil data dari OpenStreetMap… (${i}/${n}: ${g})`);const raw=pbuild(els);if(failed.length){PS=Date.now();pcompute(raw);drawP();throw Error("sebagian gagal diambil ("+failed.join("; ")+"). Data belum disimpan, klik tombol lagi")}if(!raw.length)throw Error("tidak ada lokasi ditemukan");const{error}=await sb.from("dash_datasets").insert({kind:"prospect",filename:"OpenStreetMap",row_count:raw.length,data:{r:raw}});if(error)throw Error("gagal menyimpan: "+error.message);PRAW=raw;PS=Date.now();pcompute(raw);pinfo();drawP()}
- catch(e){st_.textContent="Gagal: "+(e.name==="AbortError"?"waktu habis":e.message)+". Coba lagi beberapa saat.";st_.style.color="var(--R)";setTimeout(()=>st_.style.color="",6000)}$("pload").disabled=false}
+ try{const{res,failed}=await pfetch((i,n,g)=>st_.textContent=`Mengambil data dari OpenStreetMap… (${i}/${n}: ${g})`);
+  const seen=new Set(),raw=[];res.forEach((els,i)=>(els?pbuild(els,i):PRAW.filter(r=>r[6]===i)).forEach(r=>{const k=r[0]+","+r[1]+","+r[4];if(!seen.has(k)){seen.add(k);raw.push(r)}}));
+  if(!raw.length)throw Error("tidak ada lokasi ditemukan");
+  const{error}=await sb.from("dash_datasets").insert({kind:"prospect",filename:"OpenStreetMap",row_count:raw.length,data:{r:raw}});
+  PRAW=raw;PS=Date.now();try{localStorage.setItem(PLK,JSON.stringify({t:PS,d:raw}))}catch(_){}pcompute(raw);pinfo();drawP();
+  let w="";if(failed.length)w+=" · Bagian yang gagal diperbarui memakai data sebelumnya ("+failed.map(x=>x.split(":")[0]).join(", ")+"). Klik lagi nanti untuk mencoba ulang.";if(error)w+=" · Belum tersimpan di server ("+error.message+"), hanya tampil di browser ini.";
+  if(w){st_.textContent+=w;if(error||failed.length){st_.style.color="var(--R)";setTimeout(()=>st_.style.color="",8000)}}}
+ catch(e){const keep=PR.length?" Data sebelumnya tetap ditampilkan.":"";pinfo();st_.textContent="Gagal memperbarui: "+(e.name==="AbortError"?"waktu habis":e.message)+"."+keep+" Coba lagi beberapa saat.";st_.style.color="var(--R)";setTimeout(()=>st_.style.color="",8000)}$("pload").disabled=false}
 let PLIM=100,PL=[];const pmapsUrl=p=>"https://www.google.com/maps?q="+p.la+","+p.lo;
 function ppop(p){return`<b>${esc(p.n)}</b><br>${PCAT[p.c]} · ${esc(p.j)}<br>${p.d.toFixed(1)} km dari QBig BSD${p.a?"<br>"+esc(p.a):""}<br>${p.la}, ${p.lo}<br>${p.nb?p.nb+" deal ≤ 500 m":"Belum ada deal ≤ 500 m"}<br><a href="${pmapsUrl(p)}" target="_blank" rel="noopener">Buka di Google Maps</a>`}
 function pfilter(){const mn=+$("pmin").value,mx=+$("pmax").value,q=$("pq").value.trim().toLowerCase(),on={P:$("pcP").checked,I:$("pcI").checked,R:$("pcR").checked},nw=$("pnew").checked;
