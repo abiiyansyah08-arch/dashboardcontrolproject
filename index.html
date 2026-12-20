@@ -1,6 +1,6 @@
 <!doctype html><html lang="id"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Dashboard Control Project</title>
+<title>Dashboard Control Project – Mitra10 QBig BSD</title>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -188,8 +188,18 @@ dialog{background:var(--card)}.sm.q{background:var(--gold);border-color:var(--na
 .pn2{display:inline-block;padding:2px 9px;border-radius:99px;font-size:11.5px;font-weight:600;background:var(--Ss);color:var(--S)}.pn2.o{background:var(--line);color:var(--mute)}
 .nh{width:100%;min-width:210px;font:inherit;font-size:12.5px;line-height:1.4;border:1px solid var(--line);border-radius:8px;padding:6px 8px;background:var(--card);color:var(--ink);resize:vertical}
 .nh:focus{outline:2px solid var(--ind);outline-offset:0}.nt{white-space:pre-wrap;word-break:break-word;display:block;min-width:180px}
+.brand{display:flex;align-items:center;gap:16px;margin-bottom:10px}.logo{width:58px;height:58px;flex:none;border-radius:15px;box-shadow:0 4px 14px -4px rgba(0,0,0,.5)}
+.top h1{font-size:30px;line-height:1.1}.top .sub{color:#C9BFA6;font-size:13.5px;margin-top:4px;letter-spacing:.03em}
+.nv{gap:10px;margin-top:18px}
+.nv button{font-size:15px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;padding:11px 28px;border-radius:12px;border:2px solid;background:none}
+.nv button[data-p=d]{--c:#E6C27A}.nv button[data-p=m]{--c:#6CC3C0}
+.nv button{color:var(--c);border-color:color-mix(in srgb,var(--c) 45%,transparent)}
+.nv button:hover{background:color-mix(in srgb,var(--c) 16%,transparent);color:var(--c)}
+.nv button.on{background:var(--c);color:#14213D;border-color:var(--c)}
+@media(max-width:860px){.top h1{font-size:23px}.logo{width:48px;height:48px}.nv button{font-size:13.5px;padding:10px 20px;letter-spacing:.06em}}
+.top .sub{font-size:17px;font-weight:700;color:#E6C27A;letter-spacing:.02em;margin-top:5px}
 </style></head><body><main>
-<div class="top"><div><h1>Dashboard Control Project</h1><div class="src" id="src"></div><nav class="nv" aria-label="Menu"><button class="on" data-p="d">Dashboard</button><button data-p="m">MAPPING</button></nav></div>
+<div class="top"><div><div class="brand"><svg class="logo" viewBox="0 0 64 64" role="img" aria-label="Logo Mitra10 QBig BSD"><rect width="64" height="64" rx="15" fill="#D4B16A"/><path d="M10 29 32 11l22 18" fill="none" stroke="#14213D" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><text x="32" y="49" text-anchor="middle" font-family="Plus Jakarta Sans,Arial,sans-serif" font-weight="800" font-size="21" fill="#14213D">M10</text></svg><div><h1>Dashboard Control Project</h1><div class="sub">Mitra10 QBig BSD</div></div></div><div class="src" id="src"></div><nav class="nv" aria-label="Menu"><button class="on" data-p="d">Dashboard</button><button data-p="m">MAPPING</button></nav></div>
 <div class="fl"><span class="dr2"><input type="date" id="fa" aria-label="Dari tanggal" title="Dari tanggal"><span aria-hidden="true">–</span><input type="date" id="fb" aria-label="Sampai tanggal" title="Sampai tanggal"></span><div class="cb2"><input id="fs" type="text" role="combobox" aria-expanded="false" aria-controls="fsl" aria-autocomplete="list" placeholder="Semua salper (ketik / pilih)" aria-label="Salper" autocomplete="off"><button type="button" id="fsb" aria-label="Tampilkan daftar salper" tabindex="-1"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><ul id="fsl" role="listbox" aria-label="Daftar salper" hidden></ul></div><input id="fq" type="search" placeholder="Cari customer, deal, telp…" aria-label="Cari"><label class="upl" id="ul" hidden>Upload data<input id="uf" type="file" accept=".xlsx,.xls,.csv" multiple hidden></label><button class="upl ghost" id="lb">Login editor</button><button class="upl ghost" id="ur" hidden>Keluar</button></div><div class="msg" id="um" role="status"></div></div>
 <div id="pg-d"><div class="tabs" id="tabs"></div>
 <section class="box mapbox"><h2>Peta sebaran deal</h2><div class="mbar"><label class="ck"><input type="checkbox" id="dcd" checked><span class="lg" style="background:var(--F)"></span><span class="lg" style="background:var(--R)"></span><span class="lg" style="background:var(--S)"></span>Deals</label>
