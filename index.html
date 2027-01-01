@@ -214,13 +214,25 @@ dialog{background:var(--card)}.sm.q{background:var(--gold);border-color:var(--na
 #uk{grid-template-columns:repeat(3,1fr)}@media(max-width:860px){#uk{grid-template-columns:1fr}}
 .ulr{padding:0 20px 4px}.chw{overflow-x:auto;padding:4px 14px 16px}
 .ax{font:11px "Plus Jakarta Sans",sans-serif;fill:var(--mute)}.bv{font:700 11px "Plus Jakarta Sans",sans-serif;fill:var(--ink)}.bm{font:700 13px "Plus Jakarta Sans",sans-serif;fill:var(--ink)}.bw{font:600 11px "Plus Jakarta Sans",sans-serif;fill:var(--mute)}
+.sph{margin:30px 2px 12px}.sh2{font-size:20px;font-weight:800;letter-spacing:-.015em;margin:0 0 2px;color:var(--ink)}.sph .mute{margin:0}
+.gs{grid-template-columns:repeat(2,minmax(0,1fr))}@media(max-width:860px){.gs{grid-template-columns:1fr}}
+.spt{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}.spt .mute{font-size:12.5px;font-weight:500}
+tfoot td{position:sticky;bottom:0;background:var(--th);font-weight:700;border-top:1px solid var(--line);border-bottom:0}
+#spy td.n,#spn td.n,#spyf td.n,#spnf td.n{white-space:nowrap}#spy td:first-child,#spn td:first-child,#spyf td:first-child,#spnf td:first-child{min-width:150px}
+tr.spr{cursor:pointer}tr.spr:hover{background:var(--hov)}.kb{display:block;margin-top:3px}
 </style></head><body><main>
 <div class="top"><div><div class="brand"><svg class="logo" viewBox="0 0 64 64" role="img" aria-label="Logo Mitra10 QBig BSD"><rect width="64" height="64" rx="15" fill="#D4B16A"/><path d="M10 29 32 11l22 18" fill="none" stroke="#14213D" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><text x="32" y="49" text-anchor="middle" font-family="Plus Jakarta Sans,Arial,sans-serif" font-weight="800" font-size="21" fill="#14213D">M10</text></svg><div><h1>Dashboard Control Project</h1><div class="sub">Mitra10 QBig BSD</div></div></div><div class="src" id="src"></div><nav class="nv" aria-label="Menu"><button class="on" data-p="u">Dashboard Utama</button><button data-p="d">Follow Up</button><button data-p="m">MAPPING</button></nav><button class="upl ghost" id="ftg" type="button" aria-expanded="false">Filter</button></div>
 <div class="fl"><span class="dr2"><input type="date" id="fa" aria-label="Dari tanggal" title="Dari tanggal"><span aria-hidden="true">–</span><input type="date" id="fb" aria-label="Sampai tanggal" title="Sampai tanggal"></span><div class="cb2"><input id="fs" type="text" role="combobox" aria-expanded="false" aria-controls="fsl" aria-autocomplete="list" placeholder="Semua salper (ketik / pilih)" aria-label="Salper" autocomplete="off"><button type="button" id="fsb" aria-label="Tampilkan daftar salper" tabindex="-1"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><ul id="fsl" role="listbox" aria-label="Daftar salper" hidden></ul></div><input id="fq" type="search" placeholder="Cari customer, deal, telp…" aria-label="Cari"><label class="upl" id="ul" hidden>Upload data<input id="uf" type="file" accept=".xlsx,.xls,.csv" multiple hidden></label><button class="upl ghost" id="lb">Login editor</button><button class="upl ghost" id="ur" hidden>Keluar</button></div><div class="msg" id="um" role="status"></div></div>
 <div id="pg-u"><div class="tabs" id="uk"></div>
 <div class="grid gu"><section class="box"><h2>Sales perbulan</h2><div class="ulr"><span class="ulg"><span class="lg" style="background:var(--S)"></span>Won</span><span class="ulg"><span class="lg" style="background:var(--R)"></span>Lost</span><span class="ulg"><span class="lg" style="background:var(--Q)"></span>Quotation</span></div><div class="chw" id="ucht"></div></section>
 <section class="box"><h2>Sales per salper</h2><p class="mute">Klik salper untuk memfilter. Deal dengan lebih dari satu PIC dihitung untuk masing-masing PIC.</p><div class="sc" style="max-height:480px"><table><thead><tr><th>Salper</th><th class="n">Won</th><th class="n">Lost</th><th class="n">Quotation</th><th class="n">Deal Won</th><th class="n">Win rate</th></tr></thead><tbody id="usp"></tbody></table></div></section></div>
-<p class="mute" style="margin:10px 4px">Nilai dijumlahkan dari kolom P (Nilai Deal) berdasarkan Stage: Won, Lost, dan Quotation. Stage lain (Visit, Mapping) tidak dihitung. Win rate nilai = Won ÷ (Won + Lost).</p></div>
+<p class="mute" style="margin:10px 4px">Nilai dijumlahkan dari kolom P (Nilai Deal) berdasarkan Stage: Won, Lost, dan Quotation. Stage lain (Visit, Mapping) tidak dihitung. Win rate nilai = Won ÷ (Won + Lost).</p>
+<div class="sph"><h2 class="sh2">Sales Project by Sales Person</h2><p class="mute" id="spi"></p><label class="ck" style="margin-top:10px"><input type="checkbox" id="spall"> Tampilkan semua salper NO (termasuk yang belum punya Sales Project)</label></div>
+<div class="tabs" id="spk"></div>
+<div class="grid gs" id="spg"><section class="box"><h2 class="spt"><span class="ulg"><span class="lg" style="background:var(--S)"></span>Sales Project YES</span><span class="mute" id="spyh"></span></h2><div class="sc" style="max-height:460px"><table><thead><tr><th>Salper</th><th class="n">Sales Project</th><th class="n">Kontribusi</th><th class="n">Total sales</th><th class="n">Project / total</th></tr></thead><tbody id="spy"></tbody><tfoot id="spyf"></tfoot></table></div></section>
+<section class="box"><h2 class="spt"><span class="ulg"><span class="lg" style="background:var(--F)"></span>Sales Project NO</span><span class="mute" id="spnh"></span></h2><div class="sc" style="max-height:460px"><table><thead><tr><th>Salper</th><th class="n">Sales Project</th><th class="n">Kontribusi</th><th class="n">Total sales</th><th class="n">Project / total</th></tr></thead><tbody id="spn"></tbody><tfoot id="spnf"></tfoot></table></div></section></div>
+<p class="mute" id="spx" style="margin:10px 4px 0"></p>
+<p class="mute" style="margin:6px 4px 0">Sales Project = baris SDS MTD dengan kolom R (Source Type Name) "Sales Project", nilai dari kolom K (Amount Exclude Sales). YES / NO mengikuti file Salper Project. Kontribusi = porsi salper terhadap total Sales Project. Project / total = porsi Sales Project dalam seluruh penjualan salper itu. Ikut filter tanggal dan salper di header.</p></div>
 <div id="pg-d" hidden><div class="tabs" id="tabs"></div>
 <section class="box mapbox"><h2>Peta sebaran deal</h2><div class="mbar"><label class="ck"><input type="checkbox" id="dcd" checked><span class="lg" style="background:var(--F)"></span><span class="lg" style="background:var(--R)"></span><span class="lg" style="background:var(--S)"></span>Deals</label>
 <label class="ck"><input type="checkbox" id="dcp" checked><span class="lg" style="background:#0E9AA7"></span><span class="lg" style="background:#4C8DF6"></span><span class="lg" style="background:#9B4DCA"></span>Pengiriman</label>
@@ -253,11 +265,12 @@ let D={h:[],n:[],r:[],x:[],src:"Memuat data…"};const GEO=[["Batuceper","Kota T
 let st={k:"all",s:"",q:"",from:"",to:"",lim:100};const $=i=>document.getElementById(i);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 let DL={r:[],src:""},PG="u",NS=[];
+let SDS={r:[],n:{}},SP={r:[]},SPIDX=new Map();
 const isoD=r=>r[2]&&r[2].length>=10?r[2].slice(6,10)+"-"+r[2].slice(3,5)+"-"+r[2].slice(0,2):"";
 const inR=d=>(!st.from||(d&&d>=st.from))&&(!st.to||(d&&d<=st.to));
 function initUI(){$("src").textContent=D.src||"";
 const bln=["","Jan","Feb","Mar","Apr","Mei","Jun","Jul","Agu","Sep","Okt","Nov","Des"];
-{const ds=R.map(isoD).concat(DL.r.map(r=>r[9])).filter(Boolean).sort();$("fa").min=$("fb").min=ds[0]||"";$("fa").max=$("fb").max=ds[ds.length-1]||""}
+{const ds=R.map(isoD).concat(DL.r.map(r=>r[9])).concat(SDS.r.map(r=>r[0])).filter(Boolean).sort();$("fa").min=$("fb").min=ds[0]||"";$("fa").max=$("fb").max=ds[ds.length-1]||""}
 NS=N.map((n,i)=>[n,i]).sort((a,b)=>a[0].localeCompare(b[0]))}
 initUI();
 function base(){const q=st.q.toLowerCase();return R.filter(r=>inR(isoD(r))&&(!st.q||(r[0]+" "+r[1]+" "+r[5]+" "+r[6]+" "+r[7]).toLowerCase().includes(q)))}
@@ -269,7 +282,7 @@ $("sp").innerHTML=agg.map((a,i)=>[a,i]).filter(([a,i])=>a.F+a.R+a.S&&okS(a,i)).s
 const l=(st.k==="all"?bs:bs.filter(r=>r[4]===st.k)).filter(okL);
 $("lt").textContent=`${st.k==="all"?"Semua deals":LBL[st.k]}${st.s!==""?" – "+N[st.s]:""} (${l.length.toLocaleString("id-ID")})`;
 $("ls").innerHTML=l.slice(0,st.lim).map(r=>`<tr><td><button class="cb" data-ix="${r.ix}"><b>${esc(r[5]||r[1])}</b></button><div class="mute">${esc(r[0])}${r[6]?" · "+esc(r[6]):""}${r[7]?" · "+esc(r[7]):""}</div></td><td><span class="st ${r[4]}">${r[4]==="O"?esc(r[11]||"-"):LBL[r[4]]}</span></td><td>${esc(r[2])}</td><td>${esc(r[8].map(p=>N[p]).join(", ")||"-")}</td><td>${cellK(r)}</td><td>${cellD(r)}</td><td>${cellH(r)}</td></tr>`).join("")||'<tr><td colspan="7" class="mute">Tidak ada deal yang cocok. Ubah filter atau kata kunci.</td></tr>';
-$("more").hidden=l.length<=st.lim;drawV("d",CURL=l);if(PG==="m")drawM();if(PG==="u")drawU()}
+$("more").hidden=l.length<=st.lim;drawV("d",CURL=l);if(PG==="m")drawM();if(PG==="u"){drawU();drawSP()}}
 $("tabs").onclick=e=>{const t=e.target.closest(".tab");if(t){st.k=t.dataset.k;st.lim=100;render()}};
 $("sp").onclick=e=>{const t=e.target.closest("tr.sp");if(t){st.s=st.s==t.dataset.i?"":t.dataset.i;$("fs").value=st.s===""?"":N[st.s];st.lim=100;render()}};
 $("sp").onkeydown=e=>{if(e.key==="Enter")e.target.click()};
@@ -351,8 +364,8 @@ if(k&&!d){d=new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString(
 try{let error;if(!k&&!d&&!h){({error}=await sb.from("dash_deal_notes").delete().eq("deal_id",id));if(!error)delete NOTES[id]}else{({error}=await sb.from("dash_deal_notes").upsert({deal_id:id,keterangan:k||null,tanggal:d||null,hasil:h||null,updated_at:new Date().toISOString()}));if(!error)NOTES[id]={k,d,h}}
 if(error)throw Error(error.message);[ks,di,hi].forEach(x=>{if(!x)return;x.classList.add("sv");setTimeout(()=>x.classList.remove("sv"),1200)});msg("Tersimpan: "+id);if(cf.lk||cf.lx||cf.lh)render()}catch(err){msg("Gagal menyimpan: "+err.message,1)}};
 function loadPros(c){if(c&&c.data&&c.data.r){PRAW=c.data.r;PS=Date.parse(c.created_at);pcompute(PRAW)}else{try{const l=JSON.parse(localStorage.getItem(PLK)||"null");if(l&&l.d&&l.d.length){PRAW=l.d;PS=l.t;pcompute(PRAW)}}catch(_){}}pinfo();if(PG==="m")drawP()}
-async function loadLatest(){msg("Memuat data…");let a,b,c;try{[a,b,c]=await Promise.all([fetchKind("deals"),fetchKind("delivery"),fetchKind("prospect")])}catch(e){msg("Gagal memuat data: "+e.message,1);return}
-await loadNotes();DLset(b?b.data:null);
+async function loadLatest(){msg("Memuat data…");let a,b,c,s2,m2;try{[a,b,c,s2,m2]=await Promise.all([fetchKind("deals"),fetchKind("delivery"),fetchKind("prospect"),fetchKind("sds"),fetchKind("salper")])}catch(e){msg("Gagal memuat data: "+e.message,1);return}
+SPset(s2?s2.data:null,m2?m2.data:null);await loadNotes();DLset(b?b.data:null);
 if(!a){initUI();render();loadPros(c);msg(isEd?"Belum ada data deals. Klik Upload data untuk mengunggah file.":"Belum ada data. Editor perlu mengunggah data terlebih dahulu.");return}
 const d=a.data;d.src=(d.src||"")+" · Diperbarui "+fmt(a.created_at);setData(d);loadPros(c);msg("")}
 const ui=()=>{$("pload").hidden=!isEd;pinfo();$("ul").hidden=$("ur").hidden=!isEd;$("lb").hidden=isEd;render()};
@@ -372,11 +385,31 @@ const arr=dt(g(row,"Arrival Date"))||dt(g(row,"Order Date"));
 r.push([+la.toFixed(6),+lo.toFixed(6),String(g(row,"Status")||"").trim().toUpperCase(),arr.slice(0,7),dn,String(g(row,"Vehicle No")||"").trim(),String(g(row,"Driver Name")||"").trim(),String(g(row,"Order Type")||"").trim(),+g(row,"Lates (Day)")||0,arr.slice(0,10),dt(g(row,"Order Date")).slice(0,10)])}
 if(!r.length)throw Error("Tidak ada titik pengiriman dengan GPS valid.");
 return{r,src:"File: "+fname+" · "+r.length.toLocaleString("id-ID")+" titik pengiriman unik ("+bad+" tanpa GPS valid, "+dup+" duplikat dilewati)"}}
+function isoDt(v){const s=dt(v);return/^\d{2}\/\d{2}\/\d{4}/.test(s)?s.slice(6,10)+"-"+s.slice(3,5)+"-"+s.slice(0,2):s.slice(0,10)}
+function detectKind(A){const has=(...k)=>A.slice(0,20).some(r=>{const s=r.map(x=>String(x).trim());return k.every(z=>s.includes(z))});
+ if(has("Receipt date","Source Type Name","Amount Exclude Sales"))return"sds";
+ if(has("Salper ID","Salper Name","Sales Project"))return"salper";return null}
+function parseSds(A,fname){const hr=A.findIndex(r=>{const s=r.map(x=>String(x).trim());return s.includes("Receipt date")&&s.includes("Source Type Name")&&s.includes("Amount Exclude Sales")});if(hr<0)return null;
+ const h=A[hr].map(x=>String(x).trim()),c=k=>h.indexOf(k),g=(row,k)=>c(k)<0?"":row[c(k)];const M=new Map(),names={};let lines=0,bad=0,d0="",d1="";
+ for(let i=hr+1;i<A.length;i++){const row=A[i];if(!row)continue;const date=isoDt(g(row,"Receipt date"));if(!/^\d{4}-\d{2}-\d{2}$/.test(date))continue;
+  const k=parseFloat(g(row,"Amount Exclude Sales"));if(!isFinite(k)){bad++;continue}lines++;if(!d0||date<d0)d0=date;if(!d1||date>d1)d1=date;
+  const src=String(g(row,"Source Type Name")||"").trim()||"(kosong)";let id=String(g(row,"Salesperson ID")||"").trim(),nm=String(g(row,"Salesperson Name")||"").trim();
+  if(id.toLowerCase()==="null")id="";if(nm.toLowerCase()==="null")nm="";if(id&&nm)names[id]=nm;
+  const key=date+"|"+src+"|"+id,o=M.get(key)||{d:date,s:src,i:id,k:0,n:new Set(),l:0};o.k+=k;o.l++;const rc=String(g(row,"Receipt No")||"").trim();if(rc)o.n.add(rc);M.set(key,o)}
+ if(!lines)throw Error("Tidak ada baris SDS yang valid.");
+ const r=[...M.values()].map(o=>[o.d,o.s,o.i,Math.round(o.k*100)/100,o.n.size,o.l,o.s.toLowerCase()==="sales project"?[...o.n]:0]);
+ return{r,n:names,src:"File: "+fname+" · SDS "+d0+" s/d "+d1+" · "+lines.toLocaleString("id-ID")+" baris"+(bad?" ("+bad+" dilewati)":"")}}
+function parseSalper(A,fname){const hr=A.findIndex(r=>{const s=r.map(x=>String(x).trim());return s.includes("Salper ID")&&s.includes("Salper Name")&&s.includes("Sales Project")});if(hr<0)return null;
+ const h=A[hr].map(x=>String(x).trim()),c=k=>h.indexOf(k),g=(row,k)=>c(k)<0?"":row[c(k)];const r=[];
+ for(let i=hr+1;i<A.length;i++){const row=A[i];if(!row)continue;const id=String(g(row,"Salper ID")||"").trim();if(!id)continue;
+  r.push([id,String(g(row,"Salper Name")||"").trim(),String(g(row,"Zone")||"").trim(),String(g(row,"Type Sales")||"").trim(),String(g(row,"Master Brand")||"").trim(),String(g(row,"Category")||"").trim(),String(g(row,"Sales Project")||"").trim().toUpperCase()==="YES"?"YES":"NO",parseFloat(g(row,"Budget"))||0])}
+ if(!r.length)throw Error("Tidak ada baris salper.");const y=new Set(r.filter(x=>x[6]==="YES").map(x=>x[0])).size;
+ return{r,src:"File: "+fname+" · "+new Set(r.map(x=>x[0])).size+" salper ("+y+" YES)"}}
 $("uf").onchange=async e=>{const fs=[...e.target.files];e.target.value="";if(!fs.length)return;if(!isEd){msg("Hanya editor yang boleh mengunggah data.",1);return}
 const out=[];let fail=0;for(const f of fs){try{msg("Membaca "+f.name+"…");const wb=XLSX.read(await f.arrayBuffer());const A=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{header:1,raw:true,defval:""});
-let kind="delivery",nd=parseDelivery(A,f.name);if(!nd){kind="deals";nd=parseRows(A,f.name)}
+let kind=detectKind(A),nd;if(kind==="sds")nd=parseSds(A,f.name);else if(kind==="salper")nd=parseSalper(A,f.name);else{kind="delivery";nd=parseDelivery(A,f.name);if(!nd){kind="deals";nd=parseRows(A,f.name)}}
 msg("Mengunggah "+f.name+"…");const{error}=await sb.from("dash_datasets").insert({kind,filename:f.name,row_count:nd.r.length,data:nd});if(error)throw Error(error.message);
-out.push((kind==="deals"?"Deals ":"Pengiriman ")+nd.r.length.toLocaleString("id-ID")+" baris ("+f.name+")")}catch(err){fail=1;out.push("GAGAL "+f.name+": "+err.message)}}
+out.push(({deals:"Deals ",delivery:"Pengiriman ",sds:"SDS MTD ",salper:"Salper Project "})[kind]+nd.r.length.toLocaleString("id-ID")+" baris ("+f.name+")")}catch(err){fail=1;out.push("GAGAL "+f.name+": "+err.message)}}
 await loadLatest();msg(out.join(" · "),fail)};
 const pipK=(la,lo)=>{for(const g of GK){const b=g.b;if(lo<b[0]||lo>b[1]||la<b[2]||la>b[3])continue;for(const r of g.rs){let c=false;for(let i=0,j=r.length-2;i<r.length;j=i,i+=2){const xi=r[i],yi=r[i+1],xj=r[j],yj=r[j+1];if((yi>la)!==(yj>la)&&lo<(xj-xi)*(la-yi)/(yj-yi)+xi)c=!c}if(c)return g.n}}return""};
 function DLset(d){DL=d&&d.r?d:{r:[],src:""};DL.r.forEach(r=>r[11]=pipK(r[0],r[1]));if(PG==="m")drawM()}
@@ -469,6 +502,31 @@ function drawU(){const b=base(),bs=st.s===""?b:b.filter(r=>r[8].includes(+st.s))
  $("usp").innerHTML=S.map((o,i)=>[o,i]).filter(([o])=>o.W+o.L+o.Q).sort((a,b)=>b[0].W-a[0].W).map(([o,i])=>`<tr class="sp${st.s==i?" sel":""}" data-i="${i}" tabindex="0"><td>${esc(N[i])}</td><td class="n">${fRc(o.W)}</td><td class="n">${fRc(o.L)}</td><td class="n">${fRc(o.Q)}</td><td class="n">${o.nW}</td><td class="n">${fWr(o.W,o.L)}</td></tr>`).join("")||'<tr><td colspan="6" class="mute">Tidak ada data.</td></tr>'}
 $("usp").onclick=e=>{const tr=e.target.closest("tr.sp");if(!tr)return;st.s=st.s==tr.dataset.i?"":tr.dataset.i;$("fs").value=st.s===""?"":N[st.s];st.lim=100;render()};
 $("usp").onkeydown=e=>{if(e.key==="Enter")e.target.click()};
+function SPset(s,m){SDS=s&&s.r?s:{r:[],n:{}};SP=m&&m.r?m:{r:[]};SPIDX=new Map();SP.r.forEach(x=>{const o=SPIDX.get(x[0])||{n:x[1],y:"NO"};if(x[6]==="YES")o.y="YES";SPIDX.set(x[0],o)})}
+const fDM=d=>d?d.split("-").reverse().join("/"):"";
+function drawSP(){const K=$("spk");if(!K)return;const hasS=SDS.r.length>0,hasM=SPIDX.size>0;
+ if(!hasS){K.innerHTML="";$("spy").innerHTML=$("spn").innerHTML=$("spyf").innerHTML=$("spnf").innerHTML="";$("spyh").textContent=$("spnh").textContent="";$("spx").textContent="";
+  $("spi").textContent=isEd?"Belum ada data SDS MTD. Klik Upload data, lalu pilih file SDS MTD dan file Salper Project sekaligus.":"Belum ada data SDS MTD. Editor perlu mengunggah file SDS MTD dan Salper Project terlebih dahulu.";return}
+ const nm=st.s===""?"":N[st.s].toLowerCase(),rows=SDS.r.filter(r=>inR(r[0])),dates=SDS.r.map(r=>r[0]).sort(),nmOf=i=>(SPIDX.get(i)||{}).n||SDS.n[i]||"";
+ const A=new Map();let all=0,allNota=0;
+ rows.forEach(([d,s,i,k,n,l,rcs])=>{if(nm&&nmOf(i).toLowerCase()!==nm)return;const o=A.get(i)||{tot:0,pr:0,rc:new Set()};o.tot+=k;all+=k;if(s.toLowerCase()==="sales project"){o.pr+=k;(rcs||[]).forEach(x=>o.rc.add(x))}A.set(i,o)});
+ const G={YES:[],NO:[],X:{pr:0,tot:0,rc:new Set()}},seen=new Set();
+ A.forEach((o,i)=>{const m=SPIDX.get(i);if(!i||!m){G.X.pr+=o.pr;G.X.tot+=o.tot;o.rc.forEach(x=>G.X.rc.add(x));return}seen.add(i);G[m.y].push({id:i,n:m.n,...o})});
+ const showAll=$("spall").checked;SPIDX.forEach((m,i)=>{if(seen.has(i)||(nm&&m.n.toLowerCase()!==nm))return;if(m.y==="YES"||showAll)G[m.y].push({id:i,n:m.n,tot:0,pr:0,rc:new Set()})});
+ const sum=(a,k)=>a.reduce((x,o)=>x+o[k],0),pY=sum(G.YES,"pr"),pN=sum(G.NO,"pr"),pX=G.X.pr,totP=pY+pN+pX,uni=(...a)=>{const s=new Set();a.forEach(z=>z.forEach(o=>o.rc.forEach(x=>s.add(x))));return s.size},nAll=uni(G.YES,G.NO,[G.X]),pct=(a,b)=>b?fPc(a/b*100):"-",
+  act=a=>a.filter(o=>o.pr!==0).length,yesN=[...SPIDX.values()].filter(m=>m.y==="YES").length,noN=SPIDX.size-yesN;
+ $("spi").textContent="SDS MTD: "+fDM(dates[0])+" – "+fDM(dates[dates.length-1])+(rows.length<SDS.r.length?" · filter tanggal aktif ("+rows.length.toLocaleString("id-ID")+" dari "+SDS.r.length.toLocaleString("id-ID")+" baris agregat)":"")+(nm?" · salper: "+N[st.s]:"")+(hasM?" · Salper Project: "+SPIDX.size+" salper ("+yesN+" YES, "+noN+" NO)":" · file Salper Project belum diupload, semua dihitung sebagai tidak terdaftar");
+ const cd=(l,v,sub,c)=>`<div class="tab static"><b style="color:var(--${c})" title="${fRp(v)}">${fRc(v)}</b><span>${l}</span><div class="mute" style="margin-top:4px;font-size:12px">${fRp(v)} · ${sub}</div></div>`;
+ K.innerHTML=cd("Total Sales Project",totP,nAll.toLocaleString("id-ID")+" nota · "+pct(totP,all)+" dari total sales","ind")+cd("Sales Project YES",pY,"kontribusi "+pct(pY,totP)+" · "+act(G.YES)+"/"+(hasM?G.YES.length:0)+" salper aktif","S")+cd("Sales Project NO",pN,"kontribusi "+pct(pN,totP)+" · "+act(G.NO)+" salper aktif","F")+cd("Tanpa salper / tidak terdaftar",pX,"kontribusi "+pct(pX,totP)+" · "+G.X.rc.size+" nota","O");
+ const row=o=>`<tr class="spr" data-n="${esc(o.n)}" tabindex="0"><td>${esc(o.n)}</td><td class="n">${fRp(o.pr)}</td><td class="n">${pct(o.pr,totP)}<div class="mini2 kb" style="width:70px;margin-left:auto"><i style="width:${totP?Math.max(0,Math.min(100,o.pr/totP*100)):0}%;background:var(--ind)"></i></div></td><td class="n">${fRp(o.tot)}</td><td class="n">${pct(o.pr,o.tot)}</td></tr>`;
+ const tb=(id,a,lbl,tp,tn)=>{a.sort((x,y)=>y.pr-x.pr||x.n.localeCompare(y.n));$(id).innerHTML=a.map(row).join("")||'<tr><td colspan="5" class="mute">Tidak ada salper.</td></tr>';
+  $(id+"f").innerHTML=`<tr><td>Total ${lbl}</td><td class="n">${fRp(tp)}</td><td class="n">${pct(tp,totP)}</td><td class="n">${fRp(sum(a,"tot"))}</td><td class="n">${pct(tp,sum(a,"tot"))}</td></tr>`};
+ tb("spy",G.YES,"YES",pY);tb("spn",G.NO,"NO",pN);
+ $("spyh").textContent=act(G.YES)+" dari "+G.YES.length+" salper punya Sales Project · kontribusi "+pct(pY,totP);$("spnh").textContent=act(G.NO)+" salper aktif · kontribusi "+pct(pN,totP);
+ $("spx").textContent=pX||G.X.tot?"Tanpa salper / tidak terdaftar di Salper Project: "+fRp(pX)+" Sales Project ("+pct(pX,totP)+" dari total) dan "+fRp(G.X.tot)+" total sales.":""}
+$("spall").onchange=drawSP;
+["spy","spn"].forEach(i=>{$(i).onclick=e=>{const tr=e.target.closest("tr.spr");if(!tr)return;const ix=N.findIndex(x=>x.toLowerCase()===tr.dataset.n.toLowerCase());if(ix<0){msg("Salper "+tr.dataset.n+" belum ada di data deals, jadi tidak bisa dijadikan filter.");return}st.s=st.s==ix?"":String(ix);$("fs").value=st.s===""?"":N[st.s];st.lim=100;render()};$(i).onkeydown=e=>{if(e.key==="Enter")e.target.click()}});
+
 ["cd","cp","mks","mds","mr"].forEach(i=>$(i).onchange=drawM);["dcd","dcp","dmds","dmr"].forEach(i=>$(i).onchange=()=>drawV("d",CURL));
 document.querySelectorAll(".nv button").forEach(bt=>bt.onclick=()=>{PG=bt.dataset.p;document.querySelectorAll(".nv button").forEach(x=>x.classList.toggle("on",x===bt));$("pg-u").hidden=PG!=="u";$("pg-d").hidden=PG!=="d";$("pg-m").hidden=PG!=="m";
 if(PG==="m"){const m=initMap("m");if(m)setTimeout(()=>{m.invalidateSize();drawM();drawP()},0)}else{const m=VW.d.m;if(m&&PG==="d"){m.invalidateSize();if(!VW.d.fit&&BB.every(Number.isFinite)){m.fitBounds([[BB[0],BB[2]],[BB[1],BB[3]]]);VW.d.fit=true}}render()}});
