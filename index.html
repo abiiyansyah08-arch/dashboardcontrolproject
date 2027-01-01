@@ -1,5 +1,5 @@
 <!doctype html><html lang="id"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Dashboard Control Project – Mitra10 QBig BSD</title>
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#14213D"><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Control Project">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
@@ -7,7 +7,7 @@
 <style>
 :root{--bg:#F3F4FA;--card:#fff;--ink:#1C1F4A;--mute:#6B6F92;--line:#DFE1F0;--ind:#4C56D6;--F:#C98A00;--R:#D2553A;--S:#2F8F4E;--O:#8A8DA8;--Fs:#FFF4D6;--Rs:#FCE3DC;--Ss:#DDF2E3;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12142B;--card:#1C1F3D;--ink:#E8E9F7;--mute:#9EA1C4;--line:#2E325A;--ind:#8C93FF;--F:#F2B930;--R:#FF8467;--S:#5CCB80;--Fs:#3A3115;--Rs:#3E2220;--Ss:#1A3726;color-scheme:dark}}
+
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 "Plus Jakarta Sans",system-ui,sans-serif}
 main{max-width:1240px;margin:auto;padding:20px 16px 40px}
 h1{font-size:26px;font-weight:800;margin:0;letter-spacing:-.02em}.src{color:var(--mute);font-size:12.5px}
@@ -44,7 +44,7 @@ tr.sp{cursor:pointer}tr.sp:hover,tr.sel{background:color-mix(in srgb,var(--ind) 
 @media(max-width:520px){.kv{grid-template-columns:1fr}.kv dd{margin-bottom:6px}}
 /* tampilan profesional */
 :root{--bg:#F4F5F9;--ink:#1B1E3C;--mute:#6A6E8C;--line:#E3E5EE;--th:#F8F9FC;--hov:#F1F2FB;--sh:0 1px 2px rgba(27,30,60,.05),0 2px 8px rgba(27,30,60,.04)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#111327;--line:#2A2E52;--th:#22264A;--hov:#262A52;--sh:none}}
+
 body{font-size:13.5px;-webkit-font-smoothing:antialiased}
 main{padding:24px 20px 48px}
 .top{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 20px;box-shadow:var(--sh);align-items:center;margin-bottom:16px}
@@ -78,7 +78,7 @@ tbody tr:hover{background:var(--hov)}tr.sel{background:var(--hov);box-shadow:ins
 .dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin:0 4px 0 8px;vertical-align:0}.dot:first-child{margin-left:0}
 @media(max-width:860px){.mapw{grid-template-columns:1fr}#mc{height:320px}.kec{border-left:0;border-top:1px solid var(--line);max-height:300px}}
 :root{--land:#FFFFFF;--bd:#C7CCE0}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--land:#1E2246;--bd:#3B4073}}
+
 .mapc{position:relative;min-width:0}#mc{touch-action:none;cursor:grab}
 .mz{position:absolute;right:10px;top:10px;display:flex;flex-direction:column;gap:6px}
 .mz button{width:34px;height:34px;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:17px;cursor:pointer;box-shadow:var(--sh)}
@@ -87,13 +87,13 @@ tbody tr:hover{background:var(--hov)}tr.sel{background:var(--hov);box-shadow:ins
 .rbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;padding:8px 16px 0;font-size:13px}.rbar select{height:32px}
 #rc{color:var(--mute)}#rc b{color:var(--ink)}
 .pin{width:12px;height:12px;background:var(--ind);transform:rotate(45deg);border-radius:2px;display:inline-block}
-:root{--store:#3E4466}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--store:#C9CCE8}}
+:root{--store:#3E4466}
 .upl{display:inline-flex;align-items:center;height:36px;padding:0 14px;border-radius:9px;background:var(--ind);color:#fff;font:inherit;font-weight:700;font-size:13px;border:0;cursor:pointer}
 .upl.ghost{background:none;color:var(--ind);border:1px solid var(--line)}.upl:focus-within,.upl:focus-visible{outline:3px solid var(--ind);outline-offset:2px}
 .msg{flex-basis:100%;font-size:12.5px;color:var(--mute)}.msg:empty{display:none}.msg.err{color:var(--R)}
 /* clean v2 */
 :root{--bg:#F7F8FB;--line:#ECEEF4;--th:#FAFBFD;--hov:#F4F5FC;--sh:none;--ind:#4650D0}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0F1124;--card:#171A33;--line:#262A4A;--th:#1B1E3A;--hov:#20244A;--ind:#8E95FF}}
+
 body{font-size:13.5px;letter-spacing:-.003em}
 main{max-width:1280px;padding:28px 24px 56px}
 .top{background:none;border:0;box-shadow:none;padding:0 2px 8px;margin-bottom:20px;gap:16px;align-items:flex-end}
@@ -142,7 +142,7 @@ dialog label{display:block;font-weight:600;font-size:12.5px;margin-bottom:12px}d
 @media(max-width:860px){.mapw2{grid-template-columns:1fr}#lmap{height:440px}.mapw2 .kec{border-left:0;border-top:1px solid var(--line)}}
 /* tema navy & beige */
 :root{--bg:#F1E9DA;--card:#FCF9F2;--ink:#14213D;--mute:#6F6A60;--line:#E4D8C2;--th:#F7F0E2;--hov:#F2E8D5;--ind:#1F3A68;--F:#B07A0A;--R:#B2452D;--S:#2E7D5A;--O:#8C8473;--Fs:#F5E6B5;--Rs:#F2D6CC;--Ss:#D5E8DC;--store:#14213D;--land:#FCF9F2;--bd:#D8C9AB;--navy:#14213D;--sand:#E9D9B8;--gold:#D4B16A}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0C1428;--card:#15203B;--ink:#F0E7D4;--mute:#A9A28F;--line:#26345A;--th:#1A2745;--hov:#1F2E52;--ind:#D4B16A;--F:#E0B352;--R:#E58468;--S:#6FC49A;--O:#9A937F;--Fs:#3A3217;--Rs:#3F2620;--Ss:#1B3A2E;--store:#F0E7D4;--land:#15203B;--bd:#2E3D68;--navy:#0A1226;--sand:#E9D9B8;--gold:#D4B16A}}
+
 body{background:var(--bg);color:var(--ink)}
 .top{background:var(--navy);border-radius:18px;padding:24px 28px;margin-bottom:22px;align-items:center;box-shadow:0 8px 24px -12px rgba(20,33,61,.55)}
 .top h1{color:#F3EBDD}.top .src{color:#C9BFA6}
@@ -157,16 +157,16 @@ body{background:var(--bg);color:var(--ink)}
 .tab,.box{background:var(--card);border-color:var(--line)}
 .tab.on{border-color:var(--ind);box-shadow:0 0 0 3px color-mix(in srgb,var(--ind) 16%,transparent)}
 .tab b{color:var(--navy)}[data-k=F] b,.tab[data-k=F] b{color:var(--F)}.tab[data-k=R] b{color:var(--R)}.tab[data-k=S] b{color:var(--S)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .tab b{color:var(--ink)}:root:not([data-theme="light"]) .tab[data-k=F] b{color:var(--F)}:root:not([data-theme="light"]) .tab[data-k=R] b{color:var(--R)}:root:not([data-theme="light"]) .tab[data-k=S] b{color:var(--S)}}
-.box h2{color:var(--navy)}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .box h2{color:var(--ink)}}
+
+.box h2{color:var(--navy)}
 th{background:var(--th);color:var(--mute)}
 .fi{background:var(--th)}
 .upl{background:var(--navy);color:#F3EBDD}.upl.ghost{background:none;color:var(--navy);border:1px solid var(--line)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .upl{background:var(--gold);color:#0C1428}:root:not([data-theme="light"]) .upl.ghost{color:var(--ink)}}
+
 .more{color:var(--ind)}.pn h4{color:var(--ind)}
 dialog{background:var(--card)}.sm.q{background:var(--gold);border-color:var(--navy)}
 .rl{color:#14213D}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .rl{color:#F0E7D4;text-shadow:0 0 3px #0C1428,0 0 3px #0C1428}}
+
 .leaflet-container{font-family:inherit}
 @media(max-width:860px){.top{padding:18px}}
 .ns,.nd{height:32px;font-size:12.5px;max-width:100%;min-width:0;width:100%}.nd{min-width:128px}.ns{min-width:132px}
@@ -207,7 +207,7 @@ dialog{background:var(--card)}.sm.q{background:var(--gold);border-color:var(--na
 .top.cp h1{font-size:19px}.top.cp .sub{display:none}.top.cp .src,.top.cp .msg:not(.err){display:none}
 .top.cp .nv{margin-top:8px;gap:8px}.top.cp .nv button{font-size:12.5px;padding:6px 18px;letter-spacing:.07em;border-radius:10px}
 @media(max-width:860px){.top.cp #ftg{display:inline-flex;margin-top:8px}.top.cp:not(.fo) .fl{display:none}.top.cp .fl{margin-top:6px}}
-:root{--Q:#4C7CC9}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--Q:#7FA6F0}}
+:root{--Q:#4C7CC9}
 .gu{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)}@media(max-width:860px){.gu{grid-template-columns:1fr}}
 .ubar{display:flex;height:22px;margin:14px 20px 0;border-radius:11px;overflow:hidden;background:var(--line)}.ubar i{display:block;height:100%}
 .ulg{display:inline-flex;align-items:center;gap:4px;margin-right:16px;font-weight:600;color:var(--ink)}
@@ -219,7 +219,7 @@ dialog{background:var(--card)}.sm.q{background:var(--gold);border-color:var(--na
 .gs{grid-template-columns:repeat(2,minmax(0,1fr))}@media(max-width:860px){.gs{grid-template-columns:1fr}}
 .spt{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}.spt .mute{font-size:12.5px;font-weight:500}
 tfoot td{position:sticky;bottom:0;background:var(--th);font-weight:700;border-top:1px solid var(--line);border-bottom:0}
-#spy td.n,#spn td.n,#spyf td.n,#spnf td.n{white-space:nowrap}#spg th,#spg td{padding-left:8px;padding-right:8px;font-size:12.5px}#spg th:first-child,#spg td:first-child{padding-left:14px;min-width:120px}#spg td.n{white-space:nowrap}#spg .kb{width:56px!important}
+#spy td.n,#spn td.n,#spyf td.n,#spnf td.n{white-space:nowrap}#spg th,#spg td{padding-left:8px;padding-right:8px;font-size:12.5px}#spg th:first-child,#spg td:first-child{padding-left:14px;min-width:120px}#spg th:first-child,#spg td:first-child{position:sticky;left:0;z-index:1;background:var(--card)}#spg thead th:first-child,#spg tfoot td:first-child{background:var(--th,var(--card))}#spg td.n{white-space:nowrap}#spg .kb{width:56px!important}
 tr.spr{cursor:pointer}tr.spr:hover{background:var(--hov)}.kb{display:block;margin-top:3px}
 </style><script>if("serviceWorker"in navigator&&location.protocol.startsWith("http"))addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));</script></head><body><main>
 <div class="top"><div><div class="brand"><svg class="logo" viewBox="0 0 64 64" role="img" aria-label="Logo Mitra10 QBig BSD"><rect width="64" height="64" rx="15" fill="#D4B16A"/><path d="M10 29 32 11l22 18" fill="none" stroke="#14213D" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><text x="32" y="49" text-anchor="middle" font-family="Plus Jakarta Sans,Arial,sans-serif" font-weight="800" font-size="21" fill="#14213D">M10</text></svg><div><h1>Dashboard Control Project</h1><div class="sub">Mitra10 QBig BSD</div></div></div><div class="src" id="src"></div><nav class="nv" aria-label="Menu"><button class="on" data-p="u">Dashboard Utama</button><button data-p="d">Follow Up</button><button data-p="m">MAPPING</button></nav><button class="upl ghost" id="ftg" type="button" aria-expanded="false">Filter</button></div>
